@@ -30,10 +30,31 @@ public :
 
         EN_PASSANT_AVAILABLE = dist(gen);
         for (int file = 0; file < 8; ++file) {EN_PASSANT_FILE[file] = dist(gen);}
-        BLACK_TO_PLAY = dist(gen);
+        SIDE_TO_PLAY = dist(gen);
         for (int castle_rights = 0; castle_rights < 16; ++castle_rights) {CASTLE_STATE[castle_rights] = dist(gen);}
         
         zobrist_key = INIT;
+    }
+
+    int get_zobrist_key () { return zobrist_key; }
+
+    void update_zobrist_key (int square, int piece) {
+        zobrist_key ^= HASH_TABLE[square*12 + piece_to_index(piece)];
+    }
+
+    void update_zobrist_key_en_pasant (int file) {
+        zobrist_key ^= EN_PASSANT_FILE[file];
+    }
+
+    void update_zobrist_key_side_to_play () {
+        zobrist_key ^= SIDE_TO_PLAY;
+    }
+    void update_zobrist_key_castle_rights (int castle_rights) {
+        zobrist_key ^= CASTLE_STATE[castle_rights];
+    }
+
+    void update_zobrist_key_en_passant_availability () {
+        zobrist_key ^= EN_PASSANT_AVAILABLE;
     }
 
 private:
@@ -42,7 +63,7 @@ private:
 
     int EN_PASSANT_AVAILABLE;
     std::array<int, 8> EN_PASSANT_FILE;
-    int BLACK_TO_PLAY;
+    int SIDE_TO_PLAY;
     std::array<int, 16> CASTLE_STATE;
 
     int zobrist_key;
@@ -61,7 +82,7 @@ private:
 
         if (board.is_en_passant_available()) {zobrist_key ^= EN_PASSANT_AVAILABLE;}
         zobrist_key ^= EN_PASSANT_FILE[board.game_state.get_en_passant_file()];
-        if (!board.white_to_play) {zobrist_key ^= BLACK_TO_PLAY;}
+        if (!board.white_to_play) {zobrist_key ^= SIDE_TO_PLAY;}
         zobrist_key ^= CASTLE_STATE[board.game_state.get_castle_rights()];
     }
 
@@ -76,14 +97,12 @@ private:
         }
         zobrist_key ^= EN_PASSANT_FILE[board.get_en_passant_file()];
         if (!board.white_to_play) {
-            zobrist_key ^= BLACK_TO_PLAY;
+            zobrist_key ^= SIDE_TO_PLAY;
         }
         zobrist_key ^= CASTLE_STATE[board.get_castle_rights()];
     ]
 
-    int get_zobrist_key () {
-        return zobrist_key;
-    }
+    
 
     void set_zobrist_key (int next_key) {
         zobrist_key = next_key;

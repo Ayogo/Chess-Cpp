@@ -58,3 +58,18 @@ static constexpr std::array<const short, 4> BISHOP_VECTOR = {7, 9, -7, -9};
 
 // Promotion choise array
 static constexpr std::array<const char, 4> VALID_PROMOTE_CHOICE = {'Q', 'N', 'R', 'B'};
+
+// Move bit masks
+static constexpr int STARTING_SQUARE_MASK = 0b000000000111111;
+static constexpr int ENDING_SQUARE_MASK = 0b000111111000000;
+static constexpr int FLAG_MASK = 0b111000000000000;
+
+static constexpr short FLAG_None = 0b000;
+static constexpr short FLAG_EnPassantCapture = 0b001;
+static constexpr short FLAG_Castling = 0b010;
+static constexpr short FLAG_PawnTwoForward = 0b011;
+static constexpr short FLAG_Promote = 0b100;
+static constexpr short FLAG_PromoteToQueen = 0b100;
+static constexpr short FLAG_PromoteToKnight = 0b101;
+static constexpr short FLAG_PromoteToRook = 0b110;
+static constexpr short FLAG_PromoteToBishop = 0b111;
